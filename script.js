@@ -11,11 +11,25 @@ loginBtn.addEventListener("click", () => {
     login();
 });
 
+
 //Globala Variabler
 const adminName = "test"; 
 const adminPwd = "1234"; 
 
 //Funktioner
+
+if (localStorage.getItem("username") === adminName) {
+    adminPage();
+}
+
+function login(){
+    if(username.value === adminName && password.value === adminPwd) {
+        saveUser();
+        adminPage();
+    } else {
+        console.log("Wrong Username/Password");
+    }
+}; 
 
 /* Changes the login view */
 function toggleLoginView() {
@@ -29,9 +43,9 @@ function toggleLoginView() {
 function toggleAdminView() {
     if(adminView.style.display === "none") {
         adminView.style.display = "block"; 
-    } else {
+    } /* else {
         adminView.style.display = "none"; 
-    }
+    } */
 };
 
 function createAdminView() {
@@ -44,19 +58,13 @@ function createAdminView() {
     logOutBtn.addEventListener("click", () => logOut());
 };
 
-function login(){
-    if(username.value === adminName && password.value === adminPwd) {
-        adminPage();
-    } else {
-        console.log("Wrong Username/Password");
-    }
-}; 
+
 
 function adminPage(){
     console.log("Hello! Welcome to the admin page")
     toggleLoginView();  
     createAdminView();
-    saveUser();
+
 
     /* Store the user with the saveUser function */
     /* Create a log out button that calls the logOut function*/
@@ -65,13 +73,16 @@ function adminPage(){
 function logOut(){
     /* Removes stored username and password from localstorage */
     /* Redirects back to the main view */
-    console.log("Hello!")
+    localStorage.removeItem("username");
+    adminView.style.display = "none";
+    toggleLoginView();
 };
+
 function saveUser(){
-    /* Store the user with local storage so we can reload page and still be  */
     localStorage.setItem("username", username.value);
-    localStorage.setItem("password", password.value);
 };
+
+
 
 //Event
 /* LOGIN */
