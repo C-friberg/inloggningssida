@@ -3,8 +3,12 @@ const username = document.getElementById("username");
 const password = document.getElementById("pwd");
 const loginBtn = document.getElementById("login");
 
+let view = document.getElementById("loginView");
+let adminView = document.getElementById("adminView");
+
+/* Change this to call the login function*/
 loginBtn.addEventListener("click", () => {
-    succesfulLogin();
+    login();
 });
 
 //Globala Variabler
@@ -12,20 +16,54 @@ const adminName = "test";
 const adminPwd = "1234"; 
 
 //Funktioner
-function login() {};
 
-function succesfulLogin(){
+/* Changes the login view */
+function toggleLoginView() {
+    if(view.style.display === "none") {
+        view.style.display = "block"; 
+    } else {
+        view.style.display = "none"; 
+    }
+};
+
+function toggleAdminView() {
+    if(adminView.style.display === "none") {
+        adminView.style.display = "block"; 
+    } else {
+        adminView.style.display = "none"; 
+    }
+};
+
+function createAdminView() {
+    const title = document.createElement("h1");
+    title.textContent = "Välkommen in!"; 
+    adminView.appendChild(title); 
+};
+
+function login(){
     if(username.value === adminName && password.value === adminPwd) {
-        console.log("Welcome");
+        adminPage();
     } else {
         console.log("Wrong Username/Password");
     }
 }; 
 
-function adminPage(){}; 
-function unsuccessfulLogin(){}; 
-function logOut(){};
-function saveUser(){};
+function adminPage(){
+    console.log("Hello! Welcome to the admin page")
+    toggleLoginView();  
+    createAdminView();
+
+    /* Store the user with the saveUser function */
+    /* Create a log out button that calls the logOut function*/
+    /* Add an event listener to the button that calls the logout function */
+}; 
+function logOut(){
+    /* Removes stored username and password from localstorage */
+    /* Redirects back to the main view */
+};
+function saveUser(){
+    /* Store the user with local storage so we can reload page and still be  */
+};
 
 //Event
 /* LOGIN */
