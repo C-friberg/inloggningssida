@@ -38,6 +38,10 @@ function createAdminView() {
     const title = document.createElement("h1");
     title.textContent = "Välkommen in!"; 
     adminView.appendChild(title); 
+    const logOutBtn = document.createElement("button");
+    logOutBtn.textContent = "Logga ut";
+    adminView.appendChild(logOutBtn);
+    logOutBtn.addEventListener("click", () => logOut());
 };
 
 function login(){
@@ -52,6 +56,7 @@ function adminPage(){
     console.log("Hello! Welcome to the admin page")
     toggleLoginView();  
     createAdminView();
+    saveUser();
 
     /* Store the user with the saveUser function */
     /* Create a log out button that calls the logOut function*/
@@ -60,9 +65,12 @@ function adminPage(){
 function logOut(){
     /* Removes stored username and password from localstorage */
     /* Redirects back to the main view */
+    console.log("Hello!")
 };
 function saveUser(){
     /* Store the user with local storage so we can reload page and still be  */
+    localStorage.setItem("username", username.value);
+    localStorage.setItem("password", password.value);
 };
 
 //Event
