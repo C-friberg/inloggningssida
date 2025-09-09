@@ -11,7 +11,6 @@ loginBtn.addEventListener("click", () => {
     login();
 });
 
-
 //Globala Variabler
 const adminName = "test"; 
 const adminPwd = "1234"; 
@@ -28,8 +27,15 @@ function login(){
         adminPage();
     } else {
         console.log("Wrong Username/Password");
+        insertErrorMessage();
     }
-}; 
+};
+
+function insertErrorMessage(){
+    const errorMessage = document.createElement("p");
+    errorMessage.textContent = "Wrong username/password, try again!"; 
+    view.appendChild(errorMessage);
+};
 
 /* Changes the login view */
 function toggleLoginView() {
@@ -43,9 +49,7 @@ function toggleLoginView() {
 function toggleAdminView() {
     if(adminView.style.display === "none") {
         adminView.style.display = "block"; 
-    } /* else {
-        adminView.style.display = "none"; 
-    } */
+    } 
 };
 
 function createAdminView() {
@@ -64,15 +68,9 @@ function adminPage(){
     console.log("Hello! Welcome to the admin page")
     toggleLoginView();  
     createAdminView();
-
-
-    /* Store the user with the saveUser function */
-    /* Create a log out button that calls the logOut function*/
-    /* Add an event listener to the button that calls the logout function */
 }; 
+
 function logOut(){
-    /* Removes stored username and password from localstorage */
-    /* Redirects back to the main view */
     localStorage.removeItem("username");
     adminView.style.display = "none";
     toggleLoginView();
@@ -82,13 +80,3 @@ function saveUser(){
     localStorage.setItem("username", username.value);
 };
 
-
-
-//Event
-/* LOGIN */
-/*      1: When login is clicked and admin name/pwd matches, we are directed to the login view  */
-/*      2: If admin name/pwd does not match, a error message should be placed */
-/* LOGIN VIEW */
-/*      1: In the login view, there is a welcome text and a log out button */
-/* LOG OUT BUTTON */
-/*      1: When clicking the button out localStorage is wiped and user gets redirected to "main view" */
