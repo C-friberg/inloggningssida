@@ -1,15 +1,12 @@
 //Hämta variabler
-const username = document.getElementById("username");
+/* const username = document.getElementById("username");
 const password = document.getElementById("pwd");
-const loginBtn = document.getElementById("login");
+const loginBtn = document.getElementById("login"); */
 
 let view = document.getElementById("loginView");
 let adminView = document.getElementById("adminView");
 
-/* Change this to call the login function*/
-loginBtn.addEventListener("click", () => {
-    login();
-});
+createLogin();
 
 //Globala Variabler
 const adminName = "test"; 
@@ -21,8 +18,8 @@ if (localStorage.getItem("username") === adminName) {
     adminPage();
 }
 
-function login(){
-    if(username.value === adminName && password.value === adminPwd) {
+function login(userName, password){
+    if(userName.value === adminName && password.value === adminPwd) {
         saveUser();
         adminPage();
     } else {
@@ -33,23 +30,57 @@ function login(){
 
 function insertErrorMessage(){
     const errorMessage = document.createElement("p");
+    errorMessage.id="errorMsg";
     errorMessage.textContent = "Wrong username/password, try again!"; 
     view.appendChild(errorMessage);
 };
 
-/* Changes the login view */
-function toggleLoginView() {
-    if(view.style.display === "none") {
-        view.style.display = "block"; 
-    } else {
-        view.style.display = "none"; 
-    }
+function createLogin() {
+    const userName = document.createElement("input");
+    userName.type = "text";
+    userName.id = "username";
+    userName.placeholder = "Username";
+    const password = document.createElement("input");
+    password.type = "password";
+    password.id = "pwd";
+    password.placeholder = "Password";
+    const loginBtn = document.createElement("button");
+    loginBtn.id="login";
+    loginBtn.textContent="Logga in";
+    loginBtn.addEventListener("click", () => login(userName, password));
+    view.appendChild(userName);
+    view.appendChild(password);
+    view.appendChild(loginBtn);
 };
+function createAdmin() {
+    const heading = document.createElement("h1"); 
+    heading.id = "title"
+    heading.textContent = "Välkommen in!"; 
+    const logOutBtn = document.createElement("button"); 
+    logOutBtn.textContent = "Logga ut";
+    logOutBtn.id="exit";
+    view.appendChild(heading);
+    view.appendChild(logOutBtn);
+    logOutBtn.addEventListener("click", () => logOut());
 
-function toggleAdminView() {
-    if(adminView.style.display === "none") {
-        adminView.style.display = "block"; 
-    } 
+};
+function deleteLogin() {
+    const deleteUsername = document.getElementById("username");
+    const deletePassword = document.getElementById("pwd");
+    const deleteButton = document.getElementById("login");
+    const deleteErrorMessage = document.getElementById("errorMsg");
+    if(deleteErrorMessage){
+        deleteErrorMessage.remove();
+    };
+    deleteUsername.remove();
+    deletePassword.remove();
+    deleteButton.remove();
+};
+function deleteAdmin() {
+    const deleteHeading = document.getElementById("title");
+    const deleteButton = document.getElementById("exit");
+    deleteHeading.remove();
+    deleteButton.remove();
 };
 
 function createAdminView() {
@@ -62,18 +93,16 @@ function createAdminView() {
     logOutBtn.addEventListener("click", () => logOut());
 };
 
-
-
 function adminPage(){
     console.log("Hello! Welcome to the admin page")
-    toggleLoginView();  
-    createAdminView();
+    deleteLogin();  
+    createAdmin();
 }; 
 
 function logOut(){
     localStorage.removeItem("username");
-    adminView.style.display = "none";
-    toggleLoginView();
+    deleteAdmin();
+    createLogin();
 };
 
 function saveUser(){
