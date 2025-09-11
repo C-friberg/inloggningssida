@@ -1,5 +1,4 @@
 let view = document.getElementById("loginView");
-let adminView = document.getElementById("adminView");
 
 createLogin();
 
@@ -18,7 +17,6 @@ function login(userName, password){
         saveUser(userName);
         adminPage();
     } else {
-        console.log("Wrong Username/Password");
         insertErrorMessage();
     }
 };
@@ -81,7 +79,6 @@ function deleteAdmin() {
 };
 
 function adminPage(){
-    console.log("Hello! Welcome to the admin page")
     deleteLogin();  
     createAdmin();
 }; 
